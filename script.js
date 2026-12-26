@@ -147,7 +147,6 @@ window.addEventListener('load',restoreCategory);
 document.addEventListener("DOMContentLoaded",init);
 
 // Keep the accessible title stable while cycling the visible role.
-const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const roles = {
   en: ['Software engineer.', 'AI developer.', 'SaaS builder.', 'Full-stack dev.'],
   ar: ['مهندس برمجيات.', 'مطوّر ذكاء اصطناعي.', 'مطوّر منصات.', 'مطوّر ويب متكامل.']
@@ -156,14 +155,6 @@ let typingTimer, nameTimer;
 
 function setupMotion(){
   clearTimeout(typingTimer);clearTimeout(nameTimer);
-  const still = motionChoice==='off'||(motionChoice!=='on'&&motionPreference.matches);
-  const root = document.documentElement;
-  root.classList.toggle('still', still);
-  const button = $('motion');
-  button.setAttribute('aria-pressed', String(!still));
-  button.textContent = lang==='ar'?(still?'▶ تشغيل الحركة':'Ⅱ الحركة'):(still?'▶ Play motion':'Ⅱ Motion');
-  button.title = lang==='ar' ? (still?'تشغيل الحركة':'إيقاف الحركة') : (still?'Play animations':'Pause animations');
-  button.setAttribute('aria-label',button.title);
   const heading = document.querySelector('.hero h1');
   heading.setAttribute('aria-label',T().heroFirst+' '+T().heroSecond);
   const name = heading.querySelector('[data-i18n=heroFirst]');
@@ -179,22 +170,20 @@ function setupMotion(){
   }));
   }
   drawName(fullName);
-  if(!still){
-    let count=fullName.length, back=true;
-    function typeName(){
-      count+=back?-1:1;
-      drawName(fullName.slice(0,count)||'\u200b');
-      let delay=back?52:102;
-      if(count===0){back=false; delay=170}
-      if(count===fullName.length){back=true; delay=6300}
-      nameTimer=setTimeout(typeName,delay);
-    }
-    nameTimer=setTimeout(typeName, $('opening')?.hidden===false?4050:1800);
+  let count=fullName.length, back=true;
+  function typeName(){
+    count+=back?-1:1;
+    drawName(fullName.slice(0,count)||'\u200b');
+    let delay=back?52:102;
+    if(count===0){back=false; delay=170}
+    if(count===fullName.length){back=true; delay=6300}
+    nameTimer=setTimeout(typeName,delay);
   }
+  nameTimer=setTimeout(typeName, $('opening')?.hidden===false?4050:1800);
   const role = heading.querySelector('.gradient-text');
   role.setAttribute('aria-hidden','true');
   const list = roles[lang];
-  let index = 0, length = still ? list[0].length : 0, deleting = false;
+  let index = 0, length = 0, deleting = false;
   function tick(){
     const word = list[index];
     length += deleting ? -1 : 1;
@@ -210,16 +199,8 @@ function setupMotion(){
     }
     typingTimer=setTimeout(tick,delay);
   }
-  if(still) role.textContent=list[0];
-  else tick();
+  tick();
 }
-$('motion').onclick=()=>{
-  motionChoice=document.documentElement.classList.contains('still')?'on':'off';
-  preferences.setItem('portfolio-motion',motionChoice);
-  setupMotion();
-};
-motionPreference.addEventListener('change',setupMotion);
-
 // Duplicate the strip for a seamless loop, keeping one copy for screen readers.
 const belt = document.querySelector('.marquee-track');
 const skills = document.createElement('div');
@@ -235,7 +216,6 @@ for(let i=0;i<3;i++){
 
 // Animate individual blocks so long sections stay readable during fast scrolling.
 function initInteractions(){
-  const root=document.documentElement;
 
   const glow=$('cursorGlow');
   const cards='.web-card,.project-card,.spot';
@@ -245,14 +225,13 @@ function initInteractions(){
     '.toolkit-layout > div:first-child','.tool-group','.contact-inner > :not(.contact-sticker)'
   ].join(',');
   let active=null, frame=0, x=0, y=0;
-  const still=()=>root.classList.contains('still');
   const entrances = 'IntersectionObserver' in window ? new IntersectionObserver(entries=>{
     let order=0;
     for(const {target,isIntersecting,boundingClientRect} of entries){
-      if(isIntersecting && !still()){
+      if(isIntersecting){
         target.style.setProperty('--stagger', Math.min(order++,3)*75+'ms');
         target.classList.add('arriving');
-      }else if(boundingClientRect.top>=innerHeight || still()){
+      }else if(boundingClientRect.top>=innerHeight){
         target.classList.remove('arriving');
       }
     }
@@ -261,8 +240,7 @@ function initInteractions(){
     if(!entrances)return;
     entrances.disconnect();
     document.querySelectorAll(blocks).forEach(el=>{
-      if(still())el.classList.remove('arriving');
-      else entrances.observe(el);
+      entrances.observe(el);
     });
   }
   const changes=new MutationObserver(watch);
@@ -284,7 +262,6 @@ function initInteractions(){
   }
   function draw(){
     frame=0;
-    if(still())return clear();
     const card=document.elementFromPoint(x,y)?.closest(cards);
     if(active!==card)release();
     const rect=card?.getBoundingClientRect();
@@ -304,14 +281,14 @@ function initInteractions(){
     if(!frame)frame=requestAnimationFrame(draw);
   }
   document.addEventListener('pointermove',e=>{
-    if(still() || e.pointerType==='touch')return;
+    if(e.pointerType==='touch')return;
     x=e.clientX;y=e.clientY;queue();
   },{passive:true});
   window.addEventListener('scroll',()=>{if(glow.style.opacity==='1')queue()},{passive:true});
   document.documentElement.addEventListener('pointerleave',clear);
   window.addEventListener('blur',clear);
 
-  new MutationObserver(()=>{clear();watch()}).observe(root,{attributes:true,attributeFilter:['class']});
+
 }
 document.addEventListener('DOMContentLoaded',initInteractions);
 
@@ -377,7 +354,7 @@ function watchNavigation(){
     $('menuToggle').setAttribute('aria-expanded','false');
     if(location.hash)history.replaceState(null,'',location.pathname+location.search);
     links[0].focus({preventScroll:true});
-    window.scrollTo({top:0,behavior:document.documentElement.classList.contains('still')?'instant':'smooth'});
+    window.scrollTo({top:0,behavior:'smooth'});
   }
   [topButton,links[0],document.querySelector('.back-top')].forEach(el=>el.addEventListener('click',toTop));
   window.addEventListener('scroll',schedule,{passive:true});

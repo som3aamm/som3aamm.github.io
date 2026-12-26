@@ -123,14 +123,12 @@ html[data-theme=light] .button-primary:hover{background:#50308d}
 #demo{transition:none}
 
 /* Animated identity */
-#motion{border:1px solid var(--line);background:var(--panel);color:var(--accent);border-radius:50%;width:34px;height:34px;flex:none;font:700 14px Arial}
-#motion:hover{color:var(--bg);background:var(--accent)}
 .hero h1 br{display:none}
 .hero h1 [data-i18n=heroFirst]{display:block;white-space:nowrap}
 .hero h1 [data-i18n=heroFirst] span{display:inline-block}
 .hero .gradient-text{display:block;width:max-content;max-width:100%;white-space:nowrap;position:relative;line-height:1.32;min-height:1.32em}
 html[dir=rtl] .hero .gradient-text{font-size:.58em}
-html:not(.still) .hero .gradient-text:after{content:"";position:absolute;inset-inline-end:-.11em;top:.18em;width:.055em;height:1em;background:var(--accent2);animation:caret 1s steps(2,end) infinite}
+html .hero .gradient-text:after{content:"";position:absolute;inset-inline-end:-.11em;top:.18em;width:.055em;height:1em;background:var(--accent2);animation:caret 1s steps(2,end) infinite}
 @keyframes caret{50%{opacity:0}}
 @keyframes liftLetter{0%,100%{transform:translateY(0)}45%{transform:translateY(-.14em) rotate(-4deg);color:var(--accent2)}}
 @keyframes skillLoop{to{transform:translateX(-25%)}}
@@ -144,7 +142,7 @@ html:not(.still) .hero .gradient-text:after{content:"";position:absolute;inset-i
 :focus-visible{outline:2px solid var(--accent2);outline-offset:4px}
 @media(hover:hover) and (pointer:fine){
   .marquee:hover .marquee-track{animation-play-state:paused}
-  html:not(.still) .hero [data-i18n=heroFirst]:hover span{animation:liftLetter .55s var(--delay) ease-in-out}
+  html .hero [data-i18n=heroFirst]:hover span{animation:liftLetter .55s var(--delay) ease-in-out}
   .nav-links a:hover,.web-links a:hover,.announcement a:hover,.contact-meta a:hover,.projects-footer a:hover{color:var(--accent);transform:translateY(-2px) scale(1.09)}
   .contact-meta a:hover{color:inherit}
   .nav-links a:hover:after,.web-links a:hover:after,.announcement a:hover:after,.contact-meta a:hover:after,.projects-footer a:hover:after{transform:scaleX(1)}
@@ -162,13 +160,6 @@ html:not(.still) .hero .gradient-text:after{content:"";position:absolute;inset-i
  .hero .eyebrow{gap:8px}
  .hero .eyebrow-line{width:18px}
 }
-.still .marquee-track{animation:none;width:100%;justify-content:center}
-.still .skills-run[aria-hidden],.still .skills-run b:last-child{display:none}
-.still .skills-run{flex-wrap:wrap;justify-content:center;gap:12px 22px;padding:18px}
-.still *,.still *:before,.still *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-html.still{scroll-behavior:auto}
-.still :is(a,button,.web-card,.service-card,.project-card,.project-tags span,.tool-tags span,.skills-run span,.section-heading em,.web-info h3,.button span,.shot img,.spot-pic img,.project-media img):hover,.still :hover>:is(img,em,.button span){transform:none!important}
-.still .cursor-glow{display:none}
 @media(min-width:841px){
  html[dir=rtl] .hero h1{font-size:min(5.05vw,76px)}
  .hero{padding-block:clamp(54px,5.4vw,94px)}
@@ -188,10 +179,10 @@ html.still{scroll-behavior:auto}
 }
 [dir=rtl]{--start:32px}
 @media screen{
-  html:not(.still) .arriving{
+  html .arriving{
     animation:enterBlock .68s cubic-bezier(.2,.75,.25,1) var(--stagger,0ms) backwards;
   }
-  html:not(.still) :is(.section-heading,.kicker,.contact-inner h2).arriving{
+  html :is(.section-heading,.kicker,.contact-inner h2).arriving{
     animation-name:enterTitle;
   }
 }
@@ -207,7 +198,7 @@ html[data-theme=light] .cursor-glow{background:radial-gradient(closest-side,#804
     background:radial-gradient(340px circle at var(--shine-x) var(--shine-y),#ffffff24,transparent 76%);
     opacity:0;transition:opacity .3s;
   }
-  html:not(.still) :is(.web-card,.project-card,.spot).tracking{
+  html :is(.web-card,.project-card,.spot).tracking{
     transform:perspective(1100px) translateY(-5px) rotateX(var(--pitch)) rotateY(var(--yaw));
     transition-duration:.14s;border-color:var(--accent);
     box-shadow:0 20px 44px #150b352b,0 4px 24px #af75ff1a;
@@ -216,7 +207,7 @@ html[data-theme=light] .cursor-glow{background:radial-gradient(closest-side,#804
 }
 
 
-html:not(.still) main .arriving:focus-within{animation-delay:-1s}
+html main .arriving:focus-within{animation-delay:-1s}
 
 /* Opening signature */
 #opening:not([hidden]){
@@ -258,15 +249,13 @@ html:not(.still) main .arriving:focus-within{animation-delay:-1s}
 html[data-theme=light] #readProgress span{background:linear-gradient(90deg,#6534bd,#b64472,#dc5b20)}
 
 
-/* Active section and motion control */
+/* Active section and navigation */
 #top .navbar{gap:14px}
 #top .nav-links{gap:clamp(13px,1.55vw,26px)}
 #top [aria-current=location]{text-shadow:0 0 16px var(--accent)}
 #top .nav-links [aria-current=location],#top .brand[aria-current=location]{color:var(--accent)}
 #top .nav-links [aria-current=location]:after{transform:scaleX(1);box-shadow:0 0 10px var(--accent)}
 #top .nav-contact[aria-current=location]{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accent2)}
-#motion{width:auto;height:38px;padding:0 13px;font:700 12px 'DM Sans',Tajawal,sans-serif;white-space:nowrap}
-#motion[aria-pressed=false]{background:var(--accent);color:var(--bg)}
 #currentLabel{display:none}
 #upward{position:fixed;z-index:40;bottom:max(22px,env(safe-area-inset-bottom));inset-inline-end:clamp(16px,3vw,46px);
   border:1px solid #ffffff5c;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;
@@ -274,8 +263,8 @@ html[data-theme=light] #readProgress span{background:linear-gradient(90deg,#6534
   opacity:0;visibility:hidden;transform:translateY(25px) scale(.72);transition:opacity .24s,visibility .24s,transform .4s cubic-bezier(.2,1.5,.5,1)}
 #upward.shown{opacity:1;visibility:visible;transform:none}
 #upward svg{transition:transform .25s}
-html:not(.still) #upward:hover svg{transform:translateY(-4px)}
-html:not(.still) #upward:active{transform:scale(.94)}
+html #upward:hover svg{transform:translateY(-4px)}
+html #upward:active{transform:scale(.94)}
 .hero [data-i18n=heroFirst]{min-height:1.03em}
 html[dir=rtl] .hero [data-i18n=heroFirst]{min-height:1.35em}
 @media(min-width:841px) and (max-width:1110px){
@@ -296,15 +285,12 @@ html[dir=rtl] .hero [data-i18n=heroFirst]{min-height:1.35em}
  #upward{width:45px;height:45px}
 }
 @media(max-width:470px){
- #motion{padding:0 8px;font-size:11px}
  #top .navbar{gap:6px}
  #top .nav-actions{gap:4px}
  #top .nav-actions button{height:34px}
- #top .nav-actions button:not(#motion){width:34px}
+ #top .nav-actions button{width:34px}
  #currentLabel{font-size:10px;max-width:19vw}
 }
-html.still,html.still *{scroll-behavior:auto!important}
-#motion{border-radius:24px}
 @media(min-width:841px) and (max-width:1110px){
  #top .brand{min-width:30px}
  #top .nav-contact{display:inline-flex;padding:10px;gap:4px;font-size:11px}

@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=16" />
-  <script src="script.js?v=16" defer></script>
+  <link rel="stylesheet" href="styles.css?v=17" />
+  <script src="script.js?v=17" defer></script>
 </head>
 <body>
   <div id="readProgress" role="progressbar" aria-label="Page progress" aria-valuenow="0"><span></span></div>
@@ -30,20 +30,10 @@
       getItem(k){try{return localStorage.getItem(k)}catch{return null}},
       setItem(k,v){try{localStorage.setItem(k,v)}catch{}}
     };
-    const entranceURL=new URL(location.href);
-    let motionChoice=preferences.getItem('portfolio-motion');
-    if(entranceURL.searchParams.get('motion')==='on'){
-      motionChoice='on';
-      preferences.setItem('portfolio-motion','on');
-      entranceURL.searchParams.delete('motion');
-      history.replaceState(null,'',entranceURL.href);
-    }
-
     // Start before the rest of the page loads. Direct links land on their section.
     (() => {
       const intro = document.getElementById('opening');
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-      if (location.hash || motionChoice==='off' || (reduced.matches && motionChoice!=='on')) return;
+      if (location.hash) return;
       const ar = preferences.getItem('portfolio-lang') === 'ar';
       const name = ar ? 'إسماعيل سعيد' : 'Ismail Saeed';
       intro.dir = ar ? 'rtl' : 'ltr';
@@ -73,7 +63,6 @@
       window.addEventListener('keydown',finish,options);
       window.addEventListener('wheel',finish,options);
       window.addEventListener('touchmove',finish,options);
-      reduced.addEventListener('change',finish,options);
       intro.hidden = false;
       setTimeout(finish,2800);
     })();
@@ -86,7 +75,7 @@
     <nav class="navbar container" aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="Ismail home"><span class="brand-glyph">i<span class="brand-dot">.</span></span><span id="currentLabel"></span><span class="brand-name">ISMAIL<span class="brand-lite"> / DEV</span></span></a>
       <div class="nav-links" id="navLinks"><a href="#sites" data-i18n="sites">Live work</a><a href="#about" data-i18n="navAbout">About</a><a href="#expertise" data-i18n="navExpertise">Expertise</a><a href="#projects" data-i18n="navWork">Platforms</a><a href="#process" data-i18n="navProcess">Process</a><a href="#tools" data-i18n="navTools">Tools</a></div>
-      <div class="nav-actions"><button id="motion" type="button" aria-label="Pause animations">Ⅱ</button><button class="icon-btn language-btn" id="langToggle" aria-label="Switch language">عربي</button><button class="icon-btn" id="themeToggle" aria-label="Toggle color theme"><span id="themeGlyph">☼</span></button><a href="#contact" class="button button-small button-primary nav-contact"><span data-i18n="contactMe">Contact me</span> <span aria-hidden="true">↗</span></a><button class="menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button></div>
+      <div class="nav-actions"><button class="icon-btn language-btn" id="langToggle" aria-label="Switch language">عربي</button><button class="icon-btn" id="themeToggle" aria-label="Toggle color theme"><span id="themeGlyph">☼</span></button><a href="#contact" class="button button-small button-primary nav-contact"><span data-i18n="contactMe">Contact me</span> <span aria-hidden="true">↗</span></a><button class="menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button></div>
     </nav>
   </header>
   <main>
