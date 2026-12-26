@@ -25,7 +25,7 @@ const steps=[{en:'Discover & define',ar:'فهم المشكلة',dEn:'Identify re
 const toolsets=[['TypeScript','JavaScript','React','Next.js','Node.js','NestJS','HTML & CSS'],['n8n','Gemini API','Telegram Bot API','WhatsApp APIs','Google Apps Script','Webhooks'],['PostgreSQL','Prisma','Redis','Docker','Git & GitHub','Python','Google Sheets']];
 let lang='en',theme='dark',activeFilter='all',selectedId=null,toastTimer;
 const $=id=>document.getElementById(id);const T=()=>i18n[lang];const fallback=(o,key)=>o[lang==='ar'?key+'Ar':key+'En'];
-function renderStatic(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(T()[key])el.textContent=T()[key]});$('langToggle').textContent=lang==='ar'?'EN':'عربي';document.title=lang==='ar'?'إسماعيل سعيد | تطوير البرمجيات والذكاء الاصطناعي':'Ismail Saeed — Software Engineer · AI & Automation';renderShowcase();renderServices();renderFilters();renderProjects();renderProcess();renderToolkit();if(selectedId)openProject(selectedId)}
+function renderStatic(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(T()[key])el.textContent=T()[key]});$('langToggle').textContent=lang==='ar'?'EN':'عربي';document.title=lang==='ar'?'إسماعيل سعيد | تطوير البرمجيات والذكاء الاصطناعي':'Ismail Saeed — Software Engineer · AI & Automation';setupMotion();renderShowcase();renderServices();renderFilters();renderProjects();renderProcess();renderToolkit();if(selectedId)openProject(selectedId)}
 function renderServices(){$('serviceGrid').innerHTML=services.map((s,i)=>`<article class="service-card reveal"><span class="service-num">0${i+1}</span><div class="service-icon" aria-hidden="true">${s.icon}</div><h3>${s[lang]}</h3><p>${lang==='ar'?s.descAr:s.descEn}</p></article>`).join('');observe()}
 function renderFilters(){const filters=[['all','filterAll'],['saas','filterSaas'],['ai','filterAI'],['data','filterData']];$('projectFilters').innerHTML=filters.map(([id,key])=>`<button type="button" class="filter-btn ${activeFilter===id?'active':''}" data-filter="${id}" aria-pressed="${activeFilter===id}">${T()[key]}</button>`).join('');document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;renderFilters();renderProjects()}))}
 function renderProjects(){let items=activeFilter==='all'?projects:projects.filter(p=>p.group===activeFilter);$('projectsGrid').innerHTML=items.map(p=>`<article class="project-card reveal visible"><button type="button" class="project-media" data-open="${p.id}" aria-label="Explore ${p.name}">${p.img?`<img src="${photo(p.img)}" alt="${p.name} project interface" loading="lazy">`:`<div style="height:100%;display:grid;place-items:center;background:radial-gradient(circle at 32% 30%,#2e7770,#0b1428 65%);color:#b5f77e;font-size:clamp(52px,6vw,110px);font-weight:800;letter-spacing:-.08em">EMG<span style="color:#fff">/AI</span></div>`}<span class="project-media-label">${lang==='ar'?p.categoryAr:p.categoryEn}</span><span class="project-media-arrow" aria-hidden="true">↗</span></button><div class="project-info"><div class="project-info-top"><h3>${p.name}</h3><span class="project-year">${p.year}</span></div><p>${p[lang]}</p><div class="project-tags">${p.tags.map(tag=>`<span>${tag}</span>`).join('')}</div></div></article>`).join('');document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openProject(b.dataset.open)))}
@@ -146,3 +146,74 @@ window.addEventListener('hashchange',restoreCategory);
 window.addEventListener('load',restoreCategory);
 
 document.addEventListener("DOMContentLoaded",init);
+
+// Keep the accessible title stable while cycling the visible role.
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const roles = {
+  en: ['Software engineer.', 'AI developer.', 'SaaS builder.', 'Full-stack dev.'],
+  ar: ['مهندس برمجيات.', 'مطوّر ذكاء اصطناعي.', 'مطوّر منصات.', 'مطوّر ويب متكامل.']
+};
+let typingTimer, paused = localStorage.getItem('portfolio-motion') === 'off';
+
+function setupMotion(){
+  clearTimeout(typingTimer);
+  const still = paused || motionPreference.matches;
+  const root = document.documentElement;
+  root.classList.toggle('still', still);
+  const button = $('motion');
+  button.hidden = motionPreference.matches;
+  button.textContent = still ? '▶' : 'Ⅱ';
+  button.title = lang==='ar' ? (still?'تشغيل الحركة':'إيقاف الحركة') : (still?'Play animations':'Pause animations');
+  button.setAttribute('aria-label',button.title);
+  const heading = document.querySelector('.hero h1');
+  heading.setAttribute('aria-label',T().heroFirst+' '+T().heroSecond);
+  const name = heading.querySelector('[data-i18n=heroFirst]');
+  const units = lang==='ar' ? T().heroFirst.split(/( +)/) : Array.from(T().heroFirst);
+  name.replaceChildren(...units.map((unit,i)=>{
+    if(!unit.trim()) return document.createTextNode(unit);
+    const part = document.createElement('span');
+    part.textContent = unit;
+    part.style.setProperty('--delay',i*32+'ms');
+    return part;
+  }));
+  const role = heading.querySelector('.gradient-text');
+  role.setAttribute('aria-hidden','true');
+  const list = roles[lang];
+  let index = 0, length = still ? list[0].length : 0, deleting = false;
+  function tick(){
+    const word = list[index];
+    length += deleting ? -1 : 1;
+    role.textContent = word.slice(0,length) || '\u200b';
+    let delay = deleting ? 48 : 95;
+    if(length===word.length){
+      deleting = true;
+      delay = 2300;
+    }else if(!length){
+      index = (index+1)%list.length;
+      deleting = false;
+      delay = 280;
+    }
+    typingTimer=setTimeout(tick,delay);
+  }
+  if(still) role.textContent=list[0];
+  else tick();
+}
+$('motion').onclick=()=>{
+  paused=!paused;
+  localStorage.setItem('portfolio-motion',paused?'off':'on');
+  setupMotion();
+};
+motionPreference.addEventListener('change',setupMotion);
+
+// Duplicate the strip for a seamless loop, keeping one copy for screen readers.
+const belt = document.querySelector('.marquee-track');
+const skills = document.createElement('div');
+skills.className='skills-run';
+skills.append(...belt.childNodes,document.createElement('b'));
+skills.lastChild.textContent='✳';
+belt.append(skills);
+for(let i=0;i<3;i++){
+  const copy=skills.cloneNode(true);
+  copy.setAttribute('aria-hidden','true');
+  belt.append(copy);
+}
