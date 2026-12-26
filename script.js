@@ -26,17 +26,16 @@ const toolsets=[['TypeScript','JavaScript','React','Next.js','Node.js','NestJS',
 let lang='en',theme='dark',activeFilter='all',selectedId=null,toastTimer;
 const $=id=>document.getElementById(id);const T=()=>i18n[lang];const fallback=(o,key)=>o[lang==='ar'?key+'Ar':key+'En'];
 function renderStatic(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(T()[key])el.textContent=T()[key]});$('langToggle').textContent=lang==='ar'?'EN':'عربي';document.title=lang==='ar'?'إسماعيل سعيد | تطوير البرمجيات والذكاء الاصطناعي':'Ismail Saeed — Software Engineer · AI & Automation';setupMotion();renderShowcase();renderServices();renderFilters();renderProjects();renderProcess();renderToolkit();if(selectedId)openProject(selectedId)}
-function renderServices(){$('serviceGrid').innerHTML=services.map((s,i)=>`<article class="service-card reveal"><span class="service-num">0${i+1}</span><div class="service-icon" aria-hidden="true">${s.icon}</div><h3>${s[lang]}</h3><p>${lang==='ar'?s.descAr:s.descEn}</p></article>`).join('');observe()}
+function renderServices(){$('serviceGrid').innerHTML=services.map((s,i)=>`<article class="service-card"><span class="service-num">0${i+1}</span><div class="service-icon" aria-hidden="true">${s.icon}</div><h3>${s[lang]}</h3><p>${lang==='ar'?s.descAr:s.descEn}</p></article>`).join('')}
 function renderFilters(){const filters=[['all','filterAll'],['saas','filterSaas'],['ai','filterAI'],['data','filterData']];$('projectFilters').innerHTML=filters.map(([id,key])=>`<button type="button" class="filter-btn ${activeFilter===id?'active':''}" data-filter="${id}" aria-pressed="${activeFilter===id}">${T()[key]}</button>`).join('');document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;renderFilters();renderProjects()}))}
-function renderProjects(){let items=activeFilter==='all'?projects:projects.filter(p=>p.group===activeFilter);$('projectsGrid').innerHTML=items.map(p=>`<article class="project-card reveal visible"><button type="button" class="project-media" data-open="${p.id}" aria-label="Explore ${p.name}">${p.img?`<img src="${photo(p.img)}" alt="${p.name} project interface" loading="lazy">`:`<div style="height:100%;display:grid;place-items:center;background:radial-gradient(circle at 32% 30%,#2e7770,#0b1428 65%);color:#b5f77e;font-size:clamp(52px,6vw,110px);font-weight:800;letter-spacing:-.08em">EMG<span style="color:#fff">/AI</span></div>`}<span class="project-media-label">${lang==='ar'?p.categoryAr:p.categoryEn}</span><span class="project-media-arrow" aria-hidden="true">↗</span></button><div class="project-info"><div class="project-info-top"><h3>${p.name}</h3><span class="project-year">${p.year}</span></div><p>${p[lang]}</p><div class="project-tags">${p.tags.map(tag=>`<span>${tag}</span>`).join('')}</div></div></article>`).join('');document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openProject(b.dataset.open)))}
+function renderProjects(){let items=activeFilter==='all'?projects:projects.filter(p=>p.group===activeFilter);$('projectsGrid').innerHTML=items.map(p=>`<article class="project-card"><button type="button" class="project-media" data-open="${p.id}" aria-label="Explore ${p.name}">${p.img?`<img src="${photo(p.img)}" alt="${p.name} project interface" loading="lazy">`:`<div style="height:100%;display:grid;place-items:center;background:radial-gradient(circle at 32% 30%,#2e7770,#0b1428 65%);color:#b5f77e;font-size:clamp(52px,6vw,110px);font-weight:800;letter-spacing:-.08em">EMG<span style="color:#fff">/AI</span></div>`}<span class="project-media-label">${lang==='ar'?p.categoryAr:p.categoryEn}</span><span class="project-media-arrow" aria-hidden="true">↗</span></button><div class="project-info"><div class="project-info-top"><h3>${p.name}</h3><span class="project-year">${p.year}</span></div><p>${p[lang]}</p><div class="project-tags">${p.tags.map(tag=>`<span>${tag}</span>`).join('')}</div></div></article>`).join('');document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openProject(b.dataset.open)))}
 function renderProcess(){$('processGrid').innerHTML=steps.map((s,i)=>`<div class="process-step"><div class="process-number">0${i+1} /</div><h3>${s[lang]}</h3><p>${lang==='ar'?s.dAr:s.dEn}</p></div>`).join('')}
 function renderToolkit(){$('toolkitGroups').innerHTML=toolsets.map((ts,i)=>`<div class="tool-group"><strong>${T().toolGroups[i]}</strong><div class="tool-tags">${ts.map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('')}
 function openProject(id){const p=projects.find(p=>p.id===id);if(!p)return;selectedId=id;const cover=p.img?`<img class="modal-hero-image" src="${photo(p.img)}" alt="${p.name} interface" data-zoom="${p.img}">`:'';const gallery=p.gallery.length>1?`<div class="modal-gallery">${p.gallery.map(n=>`<button data-zoom="${n}" type="button" aria-label="${T().modalZoom}"><img loading="lazy" src="assets/${n}.webp" alt="${p.name} gallery view"></button>`).join('')}</div>`:'';const website=p.site?`<a class="button button-ghost" target="_blank" rel="noopener noreferrer" href="${p.site}">${T().visit}</a>`:'';const caseStudy=p.case?`<a class="button button-ghost" target="_blank" rel="noopener noreferrer" href="${p.case}">${T().modalExplore} ↗</a>`:'';$('modalContent').innerHTML=`<div class="modal-body">${cover}<div class="modal-kicker">${lang==='ar'?p.categoryAr:p.categoryEn} · ${p.year}</div><h2 id="modalTitle">${p.name}</h2><p class="modal-description">${lang==='ar'?p.detailAr:p.detailEn}</p><div class="modal-grid"><div><h3>${T().modalFeatures}</h3><ul>${(lang==='ar'?p.featuresAr:p.featuresEn).map(f=>`<li>${f}</li>`).join('')}</ul></div><div><h3>${lang==='ar'?'التقنيات':'TECH STACK'}</h3><div class="project-tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><p style="font-size:12px;color:#a0adc0;line-height:1.8;margin-top:22px">${T().modalDisclaimer}</p></div></div>${gallery}<div class="modal-actions">${website}${caseStudy}<a class="button button-primary" href="mailto:esmailmo522@gmail.com?subject=Demo%20request%20-%20${encodeURIComponent(p.name)}">${T().modalContact} ↗</a></div></div>`;document.querySelectorAll('[data-zoom]').forEach(el=>el.addEventListener('click',()=>zoom(el.dataset.zoom)));$('projectModal').classList.add('open');$('projectModal').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('modalClose').focus()}
 function closeProject(){selectedId=null;$('projectModal').classList.remove('open');$('projectModal').setAttribute('aria-hidden','true');document.body.style.overflow=''}
 function zoom(name){$('lightboxImage').src=`${photo(name)}`;$('lightbox').classList.add('open');$('lightbox').setAttribute('aria-hidden','false')}
 function closeZoom(){$('lightbox').classList.remove('open');$('lightbox').setAttribute('aria-hidden','true');$('lightboxImage').removeAttribute('src')}
-let observer;function observe(){if(!('IntersectionObserver'in window))return;if(!observer)observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.reveal:not(.visible)').forEach(el=>observer.observe(el))}
-function init(){const savedLang=localStorage.getItem('portfolio-lang');const savedTheme=localStorage.getItem('portfolio-theme');lang=['en','ar'].includes(savedLang)?savedLang:'en';theme=['dark','light'].includes(savedTheme)?savedTheme:'dark';document.documentElement.dataset.theme=theme;$('themeGlyph').textContent=theme==='dark'?'☼':'☾';renderStatic();$('copyrightYear').textContent=new Date().getFullYear();$('langToggle').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('portfolio-lang',lang);renderStatic()});$('themeToggle').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;$('themeGlyph').textContent=theme==='dark'?'☼':'☾';localStorage.setItem('portfolio-theme',theme)});$('menuToggle').addEventListener('click',()=>{let opened=$('navLinks').classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(opened))});document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{$('navLinks').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false')}));$('modalClose').addEventListener('click',closeProject);$('projectModal').addEventListener('click',e=>{if(e.target===$('projectModal'))closeProject()});$('lightboxClose').addEventListener('click',closeZoom);$('lightbox').addEventListener('click',e=>{if(e.target===$('lightbox'))closeZoom()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('lightbox').classList.contains('open'))closeZoom();else if(selectedId)closeProject()}});if(!matchMedia('(pointer:coarse)').matches)document.addEventListener('pointermove',e=>{let glow=$('cursorGlow');glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';glow.style.opacity='1'});document.querySelectorAll('section').forEach(s=>{let h=s.querySelector('.section-heading');if(h){h.classList.add('reveal')}});observe()}
+function init(){const savedLang=localStorage.getItem('portfolio-lang');const savedTheme=localStorage.getItem('portfolio-theme');lang=['en','ar'].includes(savedLang)?savedLang:'en';theme=['dark','light'].includes(savedTheme)?savedTheme:'dark';document.documentElement.dataset.theme=theme;$('themeGlyph').textContent=theme==='dark'?'☼':'☾';renderStatic();$('copyrightYear').textContent=new Date().getFullYear();$('langToggle').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('portfolio-lang',lang);renderStatic()});$('themeToggle').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;$('themeGlyph').textContent=theme==='dark'?'☼':'☾';localStorage.setItem('portfolio-theme',theme)});$('menuToggle').addEventListener('click',()=>{let opened=$('navLinks').classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(opened))});document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{$('navLinks').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false')}));$('modalClose').addEventListener('click',closeProject);$('projectModal').addEventListener('click',e=>{if(e.target===$('projectModal'))closeProject()});$('lightboxClose').addEventListener('click',closeZoom);$('lightbox').addEventListener('click',e=>{if(e.target===$('lightbox'))closeZoom()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('lightbox').classList.contains('open'))closeZoom();else if(selectedId)closeProject()}});}
 const photo = name => 'assets/' + name + (name==='emg'?'.png':'.webp');
 Object.assign(i18n.en,{
   heroFirst:'Ismail Saeed.',heroSecond:'Software engineer.',
@@ -217,3 +216,85 @@ for(let i=0;i<3;i++){
   copy.setAttribute('aria-hidden','true');
   belt.append(copy);
 }
+
+// Animate individual blocks so long sections stay readable during fast scrolling.
+function initInteractions(){
+  const root=document.documentElement;
+  const fine=matchMedia('(hover:hover) and (pointer:fine)');
+  const glow=$('cursorGlow');
+  const cards='.web-card,.project-card,.spot';
+  const blocks=[
+    '.section-heading','.filters','.web-card','.about-grid > *','.service-card',
+    '.project-card','.projects-footer','.process-step','.toolkit-section > .kicker',
+    '.toolkit-layout > div:first-child','.tool-group','.contact-inner > :not(.contact-sticker)'
+  ].join(',');
+  let active=null, frame=0, x=0, y=0;
+  const still=()=>root.classList.contains('still');
+  const entrances = 'IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+    let order=0;
+    for(const {target,isIntersecting,boundingClientRect} of entries){
+      if(isIntersecting && !still()){
+        target.style.setProperty('--stagger', Math.min(order++,3)*75+'ms');
+        target.classList.add('arriving');
+      }else if(boundingClientRect.top>=innerHeight || still()){
+        target.classList.remove('arriving');
+      }
+    }
+  },{rootMargin:'0px 0px 0px 0px'}) : null;
+  function watch(){
+    if(!entrances)return;
+    entrances.disconnect();
+    document.querySelectorAll(blocks).forEach(el=>{
+      if(still())el.classList.remove('arriving');
+      else entrances.observe(el);
+    });
+  }
+  const changes=new MutationObserver(watch);
+  for(const id of ['webGrid','projectsGrid','serviceGrid','processGrid','toolkitGroups']){
+    changes.observe($(id),{childList:true});
+  }
+  watch();
+
+  function release(){
+    if(!active)return;
+    active.classList.remove('tracking');
+    active=null;
+  }
+  function clear(){
+    cancelAnimationFrame(frame);
+    frame=0;
+    release();
+    glow.style.opacity='0';
+  }
+  function draw(){
+    frame=0;
+    if(still() || !fine.matches)return clear();
+    const card=document.elementFromPoint(x,y)?.closest(cards);
+    if(active!==card)release();
+    const rect=card?.getBoundingClientRect();
+    glow.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';
+    glow.style.opacity='1';
+    if(!rect)return;
+    active=card;
+    const clamp=v=>Math.min(1,Math.max(0,v));
+    const u=clamp((x-rect.left)/rect.width), v=clamp((y-rect.top)/rect.height);
+    card.style.setProperty('--pitch',(0.5-v)*9+'deg');
+    card.style.setProperty('--yaw',(u-0.5)*11+'deg');
+    card.style.setProperty('--shine-x',u*100+'%');
+    card.style.setProperty('--shine-y',v*100+'%');
+    card.classList.add('tracking');
+  }
+  function queue(){
+    if(!frame)frame=requestAnimationFrame(draw);
+  }
+  document.addEventListener('pointermove',e=>{
+    if(still() || !fine.matches || e.pointerType==='touch')return;
+    x=e.clientX;y=e.clientY;queue();
+  },{passive:true});
+  window.addEventListener('scroll',()=>{if(glow.style.opacity==='1')queue()},{passive:true});
+  document.documentElement.addEventListener('pointerleave',clear);
+  window.addEventListener('blur',clear);
+  fine.addEventListener('change',clear);
+  new MutationObserver(()=>{clear();watch()}).observe(root,{attributes:true,attributeFilter:['class']});
+}
+document.addEventListener('DOMContentLoaded',initInteractions);
