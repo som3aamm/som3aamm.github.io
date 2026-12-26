@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
-  <script src="script.js?v=15" defer></script>
+  <link rel="stylesheet" href="styles.css?v=16" />
+  <script src="script.js?v=16" defer></script>
 </head>
 <body>
   <div id="readProgress" role="progressbar" aria-label="Page progress" aria-valuenow="0"><span></span></div>
@@ -26,12 +26,25 @@
     <span class="intro-skip"></span>
   </button>
   <script>
+    const preferences = {
+      getItem(k){try{return localStorage.getItem(k)}catch{return null}},
+      setItem(k,v){try{localStorage.setItem(k,v)}catch{}}
+    };
+    const entranceURL=new URL(location.href);
+    let motionChoice=preferences.getItem('portfolio-motion');
+    if(entranceURL.searchParams.get('motion')==='on'){
+      motionChoice='on';
+      preferences.setItem('portfolio-motion','on');
+      entranceURL.searchParams.delete('motion');
+      history.replaceState(null,'',entranceURL.href);
+    }
+
     // Start before the rest of the page loads. Direct links land on their section.
     (() => {
       const intro = document.getElementById('opening');
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-      if (location.hash || reduced.matches || localStorage.getItem('portfolio-motion') === 'off') return;
-      const ar = localStorage.getItem('portfolio-lang') === 'ar';
+      if (location.hash || motionChoice==='off' || (reduced.matches && motionChoice!=='on')) return;
+      const ar = preferences.getItem('portfolio-lang') === 'ar';
       const name = ar ? 'إسماعيل سعيد' : 'Ismail Saeed';
       intro.dir = ar ? 'rtl' : 'ltr';
       intro.lang = ar ? 'ar' : 'en';
@@ -71,15 +84,15 @@
   <div class="announcement"><span class="pulse"></span><span data-i18n="announcement">Available for select freelance projects & collaborations</span><a href="#contact" data-i18n="letsTalk">Let's talk <span aria-hidden="true">↗</span></a></div>
   <header class="site-header" id="top">
     <nav class="navbar container" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Ismail home"><span class="brand-glyph">i<span class="brand-dot">.</span></span><span class="brand-name">ISMAIL<span class="brand-lite"> / DEV</span></span></a>
-      <div class="nav-links" id="navLinks"><a href="#sites" data-i18n="sites">Live work</a><a href="#about" data-i18n="navAbout">About</a><a href="#expertise" data-i18n="navExpertise">Expertise</a><a href="#projects" data-i18n="navWork">Platforms</a><a href="#process" data-i18n="navProcess">Process</a></div>
-      <div class="nav-actions"><button class="icon-btn language-btn" id="langToggle" aria-label="Switch language">عربي</button><button class="icon-btn" id="themeToggle" aria-label="Toggle color theme"><span id="themeGlyph">☼</span></button><a href="#contact" class="button button-small button-primary nav-contact"><span data-i18n="contactMe">Contact me</span> <span aria-hidden="true">↗</span></a><button class="menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button></div>
+      <a class="brand" href="#home" aria-label="Ismail home"><span class="brand-glyph">i<span class="brand-dot">.</span></span><span id="currentLabel"></span><span class="brand-name">ISMAIL<span class="brand-lite"> / DEV</span></span></a>
+      <div class="nav-links" id="navLinks"><a href="#sites" data-i18n="sites">Live work</a><a href="#about" data-i18n="navAbout">About</a><a href="#expertise" data-i18n="navExpertise">Expertise</a><a href="#projects" data-i18n="navWork">Platforms</a><a href="#process" data-i18n="navProcess">Process</a><a href="#tools" data-i18n="navTools">Tools</a></div>
+      <div class="nav-actions"><button id="motion" type="button" aria-label="Pause animations">Ⅱ</button><button class="icon-btn language-btn" id="langToggle" aria-label="Switch language">عربي</button><button class="icon-btn" id="themeToggle" aria-label="Toggle color theme"><span id="themeGlyph">☼</span></button><a href="#contact" class="button button-small button-primary nav-contact"><span data-i18n="contactMe">Contact me</span> <span aria-hidden="true">↗</span></a><button class="menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button></div>
     </nav>
   </header>
   <main>
     <section class="hero container" id="home">
       <div class="hero-ambient ambient-one"></div><div class="hero-ambient ambient-two"></div>
-      <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="heroEyebrow">SOFTWARE ENGINEERING × ARTIFICIAL INTELLIGENCE</span><button id="motion" type="button" aria-label="Pause animations">Ⅱ</button></div><h1><span data-i18n="heroFirst">Ismail Saeed.</span><br /><span class="gradient-text" data-i18n="heroSecond">Software engineer.</span></h1><p class="hero-description" data-i18n="heroDescription">Full-stack engineer specializing in AI agents, business automation, SaaS products, and enterprise systems. From complex ideas to products people actually love using.</p><div class="hero-ctas"><a class="button button-primary button-large" href="#sites"><span data-i18n="exploreWork">Explore my work</span><span>↗</span></a><a class="button button-ghost button-large" href="#projects"><span data-i18n="buildTogether">Let's build something</span><span>↗</span></a></div><div class="hero-trust"><span class="availability-dot"></span><span data-i18n="heroRemote">Based in Egypt · Working worldwide</span><span class="hero-divider"></span><span data-i18n="heroFocus">Engineering-first. Impact-driven.</span></div></div>
+      <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="heroEyebrow">SOFTWARE ENGINEERING × ARTIFICIAL INTELLIGENCE</span></div><h1><span data-i18n="heroFirst">Ismail Saeed.</span><br /><span class="gradient-text" data-i18n="heroSecond">Software engineer.</span></h1><p class="hero-description" data-i18n="heroDescription">Full-stack engineer specializing in AI agents, business automation, SaaS products, and enterprise systems. From complex ideas to products people actually love using.</p><div class="hero-ctas"><a class="button button-primary button-large" href="#sites"><span data-i18n="exploreWork">Explore my work</span><span>↗</span></a><a class="button button-ghost button-large" href="#projects"><span data-i18n="buildTogether">Let's build something</span><span>↗</span></a></div><div class="hero-trust"><span class="availability-dot"></span><span data-i18n="heroRemote">Based in Egypt · Working worldwide</span><span class="hero-divider"></span><span data-i18n="heroFocus">Engineering-first. Impact-driven.</span></div></div>
       <section class="spot" aria-label="Featured work">
         <div class="spot-bar"><span data-i18n="spot">IN FOCUS</span><span id="position" dir="ltr"></span></div>
         <button class="spot-pic" id="featured"><img id="featureImage" src="assets/elite-real-estate.jpg" alt="ATELIER"><span data-i18n="preview">Preview</span></button>
@@ -99,10 +112,13 @@
     <section class="section services-section" id="expertise"><div class="container"><div class="section-heading section-heading-inline"><div><div class="kicker"><span class="section-index">03 /</span><span data-i18n="expertiseLabel">WHAT I BRING TO THE TABLE</span></div><h2><span data-i18n="expertiseHeading">One engineer.</span><br><em data-i18n="expertiseAccent">Multiple disciplines.</em></h2></div><p data-i18n="expertiseIntro">The right combination of product thinking, full-stack expertise, and practical AI integration.</p></div><div class="service-grid" id="serviceGrid"></div></div></section>
     <section class="section projects-section container" id="projects"><div class="section-heading section-heading-inline"><div><div class="kicker"><span class="section-index">04 /</span><span data-i18n="projectsLabel">PROOF OF WORK</span></div><h2><span data-i18n="projectsHeading">Selected</span> <em data-i18n="projectsAccent">projects.</em></h2></div><p data-i18n="projectsIntro">A selection of the platforms, workflows, and intelligent systems I've developed. Explore what each project was built to solve.</p></div><div class="filters" id="projectFilters" aria-label="Filter projects"></div><div class="projects-grid" id="projectsGrid"></div><div class="projects-footer"><p data-i18n="projectsFoot">Some client projects are showcased as case studies. Source code and live demo access are shared only when authorized.</p><a href="https://github.com/som3aamm" target="_blank" rel="noopener noreferrer"><span data-i18n="viewGithub">More on GitHub</span> ↗</a></div></section>
     <section class="section approach-section" id="process"><div class="container"><div class="section-heading section-heading-inline"><div><div class="kicker"><span class="section-index">05 /</span><span data-i18n="processLabel">HOW I WORK</span></div><h2><span data-i18n="processHeading">From first idea</span><br><em data-i18n="processAccent">to final deploy.</em></h2></div><p data-i18n="processIntro">The best products aren't just coded. They're understood, thoughtfully designed, tested, and maintained.</p></div><div class="process-grid" id="processGrid"></div></div></section>
-    <section class="section toolkit-section container"><div class="kicker"><span class="section-index">06 /</span><span data-i18n="toolkitLabel">TOOLS OF THE TRADE</span></div><div class="toolkit-layout"><div><h2><span data-i18n="toolkitHeading">The stack behind</span><br><em data-i18n="toolkitAccent">the experiences.</em></h2><p data-i18n="toolkitIntro">Purposeful technology choices. No unnecessary complexity.</p></div><div class="toolkit-groups" id="toolkitGroups"></div></div></section>
+    <section id="tools" class="section toolkit-section container"><div class="kicker"><span class="section-index">06 /</span><span data-i18n="toolkitLabel">TOOLS OF THE TRADE</span></div><div class="toolkit-layout"><div><h2><span data-i18n="toolkitHeading">The stack behind</span><br><em data-i18n="toolkitAccent">the experiences.</em></h2><p data-i18n="toolkitIntro">Purposeful technology choices. No unnecessary complexity.</p></div><div class="toolkit-groups" id="toolkitGroups"></div></div></section>
     <section class="contact-section" id="contact"><div class="container contact-inner"><div class="contact-sticker">✳</div><div class="kicker"><span class="section-index">07 /</span><span data-i18n="contactLabel">THE NEXT BIG THING</span></div><h2><span data-i18n="contactHeading">Have a bold idea?</span><br><span class="contact-outline" data-i18n="contactAccent">Let's make it real.</span></h2><p data-i18n="contactIntro">Whether it's an AI-powered product, an automation that saves hours, or a full business platform — let's talk about what you're building.</p><div class="contact-buttons"><a class="button button-light button-large" href="mailto:esmailmo522@gmail.com?subject=Let's%20build%20something"><span data-i18n="sendEmail">Send an email</span> ↗</a><a class="button button-contact-outline button-large" href="https://wa.me/201212432668" target="_blank" rel="noopener noreferrer"><span data-i18n="chatWhatsapp">Chat on WhatsApp</span> ↗</a></div><div class="contact-meta"><a href="mailto:esmailmo522@gmail.com">esmailmo522@gmail.com</a><a href="https://github.com/som3aamm" target="_blank" rel="noopener noreferrer">github.com/som3aamm ↗</a></div></div></section>
   </main>
   <footer class="footer"><div class="container footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-glyph">i<span class="brand-dot">.</span></span><span class="brand-name">ISMAIL / DEV</span></a><p>© <span id="copyrightYear"></span> Ismail Saeed. <span data-i18n="footerLine">Designed with intention. Engineered with care.</span></p><a href="#top" class="back-top" aria-label="Back to top">↑</a></div></footer>
+  <button id="upward" type="button" tabindex="-1" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M4 12l8-8 8 8"/></svg>
+  </button>
   <div class="modal-overlay" id="projectModal" aria-hidden="true"><div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close project details">✕</button><div id="modalContent"></div></div></div>
   <div class="lightbox" id="lightbox" aria-hidden="true"><button id="lightboxClose" aria-label="Close image">✕</button><img id="lightboxImage" alt="Project screenshot enlarged" /></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
