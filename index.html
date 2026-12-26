@@ -13,10 +13,59 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=14" />
-  <script src="script.js?v=14" defer></script>
+  <link rel="stylesheet" href="styles.css?v=15" />
+  <script src="script.js?v=15" defer></script>
 </head>
 <body>
+  <div id="readProgress" role="progressbar" aria-label="Page progress" aria-valuenow="0"><span></span></div>
+  <button type="button" id="opening" hidden>
+    <span class="intro-orbit" aria-hidden="true"></span>
+    <span class="intro-name"></span>
+    <span class="intro-line"></span>
+    <span class="intro-role"></span>
+    <span class="intro-skip"></span>
+  </button>
+  <script>
+    // Start before the rest of the page loads. Direct links land on their section.
+    (() => {
+      const intro = document.getElementById('opening');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      if (location.hash || reduced.matches || localStorage.getItem('portfolio-motion') === 'off') return;
+      const ar = localStorage.getItem('portfolio-lang') === 'ar';
+      const name = ar ? 'إسماعيل سعيد' : 'Ismail Saeed';
+      intro.dir = ar ? 'rtl' : 'ltr';
+      intro.lang = ar ? 'ar' : 'en';
+      intro.setAttribute('aria-label',name + (ar ? '، تخطّي المقدمة' : ', skip intro'));
+      intro.querySelector('.intro-skip').textContent = ar ? 'تخطّي ←' : 'Skip →';
+      intro.querySelector('.intro-role').textContent = ar ? 'هندسة البرمجيات  /  الذكاء الاصطناعي' : 'SOFTWARE ENGINEERING  /  AI';
+      const title = intro.querySelector('.intro-name');
+      const units = ar ? name.split(/( +)/) : Array.from(name);
+      units.forEach((letter,i) => {
+        if(letter===' ')return title.append(' ');
+        const part = document.createElement('span');
+        part.textContent = letter;
+        part.style.animationDelay = (90 + i * (ar ? 130 : 33))+'ms';
+        title.append(part);
+      });
+      const events = new AbortController();
+      const finish = () => {
+        events.abort();
+        intro.remove();
+      };
+      const options = {signal:events.signal,passive:true};
+      intro.addEventListener('click',finish,options);
+      intro.addEventListener('animationend',e=>{
+        if(e.animationName==='openCurtain')finish();
+      },options);
+      window.addEventListener('keydown',finish,options);
+      window.addEventListener('wheel',finish,options);
+      window.addEventListener('touchmove',finish,options);
+      reduced.addEventListener('change',finish,options);
+      intro.hidden = false;
+      setTimeout(finish,2800);
+    })();
+  </script>
+
   <div class="grain" aria-hidden="true"></div>
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <div class="announcement"><span class="pulse"></span><span data-i18n="announcement">Available for select freelance projects & collaborations</span><a href="#contact" data-i18n="letsTalk">Let's talk <span aria-hidden="true">↗</span></a></div>

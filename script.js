@@ -298,3 +298,29 @@ function initInteractions(){
   new MutationObserver(()=>{clear();watch()}).observe(root,{attributes:true,attributeFilter:['class']});
 }
 document.addEventListener('DOMContentLoaded',initInteractions);
+
+function initReadingPosition(){
+  const meter=$('readProgress'), fill=meter.firstElementChild;
+  let scheduled=false;
+  function update(){
+    scheduled=false;
+    const range=document.documentElement.scrollHeight-window.innerHeight;
+    const ratio=range>0?Math.min(1,Math.max(0,window.scrollY/range)):0;
+    fill.style.transform='scaleX('+ratio+')';
+    meter.setAttribute('aria-valuenow',Math.round(ratio*100));
+    meter.setAttribute('aria-label',lang==='ar'?'نسبة التمرير':'Page progress');
+  }
+  function requestUpdate(){
+    if(!scheduled){
+      scheduled=true;
+      requestAnimationFrame(update);
+    }
+  }
+  window.addEventListener('scroll',requestUpdate,{passive:true});
+  window.addEventListener('resize',requestUpdate);
+  window.addEventListener('pageshow',requestUpdate);
+  new ResizeObserver(requestUpdate).observe(document.body);
+  $('langToggle').addEventListener('click',requestUpdate);
+  update();
+}
+document.addEventListener('DOMContentLoaded',initReadingPosition);

@@ -217,3 +217,44 @@ html[data-theme=light] .cursor-glow{background:radial-gradient(closest-side,#804
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-glow{display:none}}
 
 html:not(.still) main .arriving:focus-within{animation-delay:-1s}
+
+/* Opening signature */
+#opening:not([hidden]){
+  position:fixed;inset:0;width:100%;height:100%;z-index:110;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  overflow:hidden;border:0;padding:0;color:#faf7ff;
+  background:radial-gradient(ellipse at 34% 50%,#39225977,transparent 54%),
+             radial-gradient(ellipse at 77% 62%,#873a382d,transparent 42%),#110f1a;
+  animation:openCurtain .56s cubic-bezier(.76,0,.24,1) 1.72s forwards;
+}
+.intro-name,.intro-role,.intro-line{position:relative}
+.intro-name{white-space:pre;font:800 min(12.8vw,18vh,168px)/1.28 'Segoe UI',Arial,sans-serif;letter-spacing:-.035em}
+#opening[dir=rtl] .intro-name{font-family:Tahoma,Arial,sans-serif;letter-spacing:0;font-size:min(10vw,15vh,138px);line-height:1.55}
+.intro-name span{display:inline-block;animation:signIn .65s cubic-bezier(.2,.8,.18,1) backwards}
+.intro-name span:nth-last-child(-n+5){color:#c1a6ff}
+#opening[dir=rtl] .intro-name span:first-child{color:#faf7ff}
+.intro-name:after{content:".";color:#ffae82;display:inline-block;animation:signIn .5s .52s backwards}
+.intro-line{width:clamp(80px,14vw,206px);height:2px;margin:2vh auto 3vh;
+  background:linear-gradient(90deg,#c1a6ff,#ffae82);animation:drawLine .72s .32s backwards}
+.intro-role{font:700 clamp(10px,1vw,15px) 'Segoe UI',Arial,sans-serif;letter-spacing:.26em;color:#e4dcef;animation:signIn .6s .55s backwards}
+#opening[dir=rtl] .intro-role{font:700 clamp(14px,1.4vw,20px) Tahoma,Arial,sans-serif;letter-spacing:0}
+.intro-skip{position:absolute;bottom:max(32px,6vh);inset-inline-end:6vw;font-size:14px;border:1px solid #ffffff38;border-radius:32px;padding:10px 19px;color:#eee7ff}
+.intro-orbit,.intro-orbit:before{position:absolute;width:min(88vw,1150px);height:min(33vw,49vh);border-radius:50%;border:1px solid #c1a6ff38}
+.intro-orbit{animation:orbitIn 2.4s ease-out both}
+.intro-orbit:before{content:"";inset:0;transform:rotate(22deg);border-color:#ffae8226}
+.intro-orbit:after{content:"✦";position:absolute;left:50%;top:0;transform:translate(-50%,-50%);font-size:26px;color:#ffae82}
+@keyframes orbitIn{from{transform:rotate(-35deg) scale(.72);opacity:0}to{transform:rotate(-10deg)}}
+@keyframes signIn{from{transform:translateY(.44em) scale(.92);opacity:0}}
+@keyframes drawLine{from{transform:scaleX(0)}}
+@keyframes openCurtain{to{transform:translateY(-101%);visibility:hidden}}
+@media(max-width:640px){.intro-orbit,.intro-orbit:before{height:58vw}}
+@media(prefers-reduced-motion:reduce){#opening:not([hidden]){display:none}}
+
+/* Reading position */
+#readProgress{position:fixed;inset:0 0 auto;height:4px;pointer-events:none;z-index:65}
+#readProgress span{display:block;height:100%;transform:scaleX(0);transform-origin:left;
+  background:linear-gradient(90deg,#9a74ef,#dbafff,#ffae82);box-shadow:0 0 10px #b087f78c}
+[dir=rtl] #readProgress span{transform-origin:right;background:linear-gradient(270deg,#9a74ef,#dbafff,#ffae82)}
+html[data-theme=light] #readProgress span{background:linear-gradient(90deg,#6534bd,#b64472,#dc5b20)}
+
+
