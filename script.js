@@ -19,22 +19,130 @@ const projects=[
  {id:'whatsapp',year:'2026',group:'ai',categoryEn:'AI CUSTOMER EXPERIENCE',categoryAr:'خدمة عملاء ذكية',name:'WhatsApp AI Automation',en:'An intelligent customer-support and campaign workflow connecting WhatsApp, Gemini, and customer records.',ar:'مساعد واتساب ذكي لخدمة العملاء وإدارة الحملات وربط معلومات العملاء.',detailEn:'An n8n-driven support system that reads messages, tracks conversation context, drafts business-aware replies using Gemini, updates customer records, and supports human handoff and controlled campaigns.',detailAr:'نظام خدمة عملاء عبر n8n يفهم الرسائل وسياقها باستخدام Gemini، ويحدّث بيانات العملاء ويحوّل الحالات للموظف ويدعم الحملات.',featuresEn:['Context-aware AI replies','Customer records in Google Sheets','Lead and request classification','Human-agent handoff','Campaign management and opt-out flow'],featuresAr:['ردود ذكية تراعي سياق الحوار','إدارة بيانات العملاء','تصنيف الاستفسارات والطلبات','تحويل الحالات لموظف بشري','حملات ورسائل مع إلغاء الاشتراك'],tags:['n8n','Gemini','WhatsApp','CRM'],img:'whatsapp',gallery:['whatsapp','whatsapp-chat'],site:null},
  {id:'orders',year:'2026',group:'ai',categoryEn:'CONVERSATIONAL COMMERCE',categoryAr:'مبيعات ومحادثات ذكية',name:'AI Booking & Order Assistant',en:'Conversational ordering and booking experiments using messaging platforms, Gemini, and automated customer records.',ar:'تجارب لمساعد محادثة يدير الطلبات والحجوزات عبر تطبيقات الرسائل.',detailEn:'A set of conversational commerce workflows exploring booking intent, order confirmation, automated replies, customer detail capture, and notification to business operators.',detailAr:'مجموعة تدفقات لمساعد مبيعات وحجوزات حواري تدعم فهم طلب العميل وجمع بياناته وتأكيد الطلب وإشعار الإدارة.',featuresEn:['Conversational customer intake','Order and booking intent handling','Customer data tracking','Operator notification','Telegram and WhatsApp workflow variants'],featuresAr:['استقبال المحادثات تلقائيًا','فهم طلبات الشراء والحجز','تسجيل بيانات العملاء','إشعار الإدارة بالطلبات','مسارات واتساب وتليجرام'],tags:['n8n','Gemini','WhatsApp','Telegram'],img:'orders',gallery:['orders','telegram'],site:null},
  {id:'email',year:'2026',group:'ai',categoryEn:'MARKETING AUTOMATION',categoryAr:'أتمتة حملات البريد',name:'Email Campaign Automation',en:'An n8n email campaign pipeline with scheduling, recipient management, attachments, pacing, and delivery logging.',ar:'نظام لتشغيل حملات البريد الإلكتروني من الجداول مع جدولة ومرفقات وتسجيل النتائج.',detailEn:'A scheduled campaign workflow reads campaign definitions and recipient data from Google Sheets, prepares message content and optional attachments, sends email through SMTP, and records delivery outcomes.',detailAr:'سير عمل مجدول يقرأ إعدادات الحملات والمستلمين من Google Sheets، ويجهز الرسائل والمرفقات ويرسلها عبر SMTP ويسجل النتائج.',featuresEn:['Scheduled campaign triggering','Recipient and campaign spreadsheets','Template-based email composition','Attachment processing and delivery pacing','Send status and execution logging'],featuresAr:['تشغيل مجدول للحملات','إدارة المستلمين من الجداول','إعداد رسائل مخصصة','المرفقات وتنظيم الإرسال','تسجيل نتائج التنفيذ'],tags:['n8n','Email','Google Sheets','JavaScript'],img:'email',gallery:['email'],site:null},
- {id:'emg',year:'2026',group:'data',categoryEn:'APPLIED MACHINE LEARNING',categoryAr:'أبحاث التعلم الآلي',name:'EMG Fatigue AI',en:'A machine-learning research project exploring muscle-fatigue analysis using electromyography signals.',ar:'مشروع بحثي للتعلم الآلي حول تحليل إجهاد العضلات باستخدام إشارات EMG.',detailEn:'An applied research and experimentation project centered on electromyography (EMG) signals and muscle fatigue analysis, with research documentation and notebook-based workflows.',detailAr:'مشروع بحثي وتجريبي يعتمد على إشارات تخطيط العضلات الكهربائي EMG لتحليل إجهاد العضلات، مع توثيق علمي ودفاتر عمل.',featuresEn:['EMG signal-centered research','Notebook-based analysis workflow','Modeling and experimental evaluation','Research documentation'],featuresAr:['دراسة إشارات EMG','تحليل باستخدام دفاتر Jupyter','تجارب نمذجة وتقييم','توثيق علمي'],tags:['Python','Machine Learning','EMG','Jupyter'],img:null,gallery:[],site:null}
+ {id:'emg',year:'2026',group:'data',categoryEn:'APPLIED MACHINE LEARNING',categoryAr:'أبحاث التعلم الآلي',name:'EMG Fatigue AI',en:'A machine-learning research project exploring muscle-fatigue analysis using electromyography signals.',ar:'مشروع بحثي للتعلم الآلي حول تحليل إجهاد العضلات باستخدام إشارات EMG.',detailEn:'An applied research and experimentation project centered on electromyography (EMG) signals and muscle fatigue analysis, with research documentation and notebook-based workflows.',detailAr:'مشروع بحثي وتجريبي يعتمد على إشارات تخطيط العضلات الكهربائي EMG لتحليل إجهاد العضلات، مع توثيق علمي ودفاتر عمل.',featuresEn:['EMG signal-centered research','Notebook-based analysis workflow','Modeling and experimental evaluation','Research documentation'],featuresAr:['دراسة إشارات EMG','تحليل باستخدام دفاتر Jupyter','تجارب نمذجة وتقييم','توثيق علمي'],tags:['Python','Machine Learning','EMG','Jupyter'],img:'emg',gallery:['emg'],site:null,case:'https://github.com/som3aamm/emg-fatigue-ai'}
 ];
 const steps=[{en:'Discover & define',ar:'فهم المشكلة',dEn:'Identify real requirements, users, constraints, and measurable outcomes.',dAr:'تحديد الاحتياجات والمستخدمين والقيود والنتائج المطلوبة.'},{en:'Architect & design',ar:'تصميم الحل',dEn:'Plan data structures, system boundaries, workflows, and intuitive user journeys.',dAr:'تخطيط البيانات والخدمات وتدفقات العمل وتجربة المستخدم.'},{en:'Build & integrate',ar:'التطوير والربط',dEn:'Develop the product, integrate the services, and validate the experience.',dAr:'تطوير المنتج وربط الخدمات واختبار تجربة الاستخدام.'},{en:'Launch & refine',ar:'الإطلاق والتحسين',dEn:'Deploy, monitor critical flows, and iterate based on feedback.',dAr:'النشر ومتابعة الأداء وتحسين المنتج بناءً على الملاحظات.'}];
 const toolsets=[['TypeScript','JavaScript','React','Next.js','Node.js','NestJS','HTML & CSS'],['n8n','Gemini API','Telegram Bot API','WhatsApp APIs','Google Apps Script','Webhooks'],['PostgreSQL','Prisma','Redis','Docker','Git & GitHub','Python','Google Sheets']];
 let lang='en',theme='dark',activeFilter='all',selectedId=null,toastTimer;
 const $=id=>document.getElementById(id);const T=()=>i18n[lang];const fallback=(o,key)=>o[lang==='ar'?key+'Ar':key+'En'];
-function renderStatic(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(T()[key])el.textContent=T()[key]});$('langToggle').textContent=lang==='ar'?'EN':'عربي';document.title=lang==='ar'?'إسماعيل سعيد | تطوير البرمجيات والذكاء الاصطناعي':'Ismail Saeed — Software Engineer · AI & Automation';renderServices();renderFilters();renderProjects();renderProcess();renderToolkit();if(selectedId)openProject(selectedId)}
+function renderStatic(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(T()[key])el.textContent=T()[key]});$('langToggle').textContent=lang==='ar'?'EN':'عربي';document.title=lang==='ar'?'إسماعيل سعيد | تطوير البرمجيات والذكاء الاصطناعي':'Ismail Saeed — Software Engineer · AI & Automation';renderShowcase();renderServices();renderFilters();renderProjects();renderProcess();renderToolkit();if(selectedId)openProject(selectedId)}
 function renderServices(){$('serviceGrid').innerHTML=services.map((s,i)=>`<article class="service-card reveal"><span class="service-num">0${i+1}</span><div class="service-icon" aria-hidden="true">${s.icon}</div><h3>${s[lang]}</h3><p>${lang==='ar'?s.descAr:s.descEn}</p></article>`).join('');observe()}
 function renderFilters(){const filters=[['all','filterAll'],['saas','filterSaas'],['ai','filterAI'],['data','filterData']];$('projectFilters').innerHTML=filters.map(([id,key])=>`<button type="button" class="filter-btn ${activeFilter===id?'active':''}" data-filter="${id}" aria-pressed="${activeFilter===id}">${T()[key]}</button>`).join('');document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;renderFilters();renderProjects()}))}
-function renderProjects(){let items=activeFilter==='all'?projects:projects.filter(p=>p.group===activeFilter);$('projectsGrid').innerHTML=items.map(p=>`<article class="project-card reveal visible"><button type="button" class="project-media" data-open="${p.id}" aria-label="Explore ${p.name}">${p.img?`<img src="assets/${p.img}.webp" alt="${p.name} project interface" loading="lazy">`:`<div style="height:100%;display:grid;place-items:center;background:radial-gradient(circle at 32% 30%,#2e7770,#0b1428 65%);color:#b5f77e;font-size:clamp(52px,6vw,110px);font-weight:800;letter-spacing:-.08em">EMG<span style="color:#fff">/AI</span></div>`}<span class="project-media-label">${lang==='ar'?p.categoryAr:p.categoryEn}</span><span class="project-media-arrow" aria-hidden="true">↗</span></button><div class="project-info"><div class="project-info-top"><h3>${p.name}</h3><span class="project-year">${p.year}</span></div><p>${p[lang]}</p><div class="project-tags">${p.tags.map(tag=>`<span>${tag}</span>`).join('')}</div></div></article>`).join('');document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openProject(b.dataset.open)))}
+function renderProjects(){let items=activeFilter==='all'?projects:projects.filter(p=>p.group===activeFilter);$('projectsGrid').innerHTML=items.map(p=>`<article class="project-card reveal visible"><button type="button" class="project-media" data-open="${p.id}" aria-label="Explore ${p.name}">${p.img?`<img src="${photo(p.img)}" alt="${p.name} project interface" loading="lazy">`:`<div style="height:100%;display:grid;place-items:center;background:radial-gradient(circle at 32% 30%,#2e7770,#0b1428 65%);color:#b5f77e;font-size:clamp(52px,6vw,110px);font-weight:800;letter-spacing:-.08em">EMG<span style="color:#fff">/AI</span></div>`}<span class="project-media-label">${lang==='ar'?p.categoryAr:p.categoryEn}</span><span class="project-media-arrow" aria-hidden="true">↗</span></button><div class="project-info"><div class="project-info-top"><h3>${p.name}</h3><span class="project-year">${p.year}</span></div><p>${p[lang]}</p><div class="project-tags">${p.tags.map(tag=>`<span>${tag}</span>`).join('')}</div></div></article>`).join('');document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openProject(b.dataset.open)))}
 function renderProcess(){$('processGrid').innerHTML=steps.map((s,i)=>`<div class="process-step"><div class="process-number">0${i+1} /</div><h3>${s[lang]}</h3><p>${lang==='ar'?s.dAr:s.dEn}</p></div>`).join('')}
 function renderToolkit(){$('toolkitGroups').innerHTML=toolsets.map((ts,i)=>`<div class="tool-group"><strong>${T().toolGroups[i]}</strong><div class="tool-tags">${ts.map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('')}
-function openProject(id){const p=projects.find(p=>p.id===id);if(!p)return;selectedId=id;const cover=p.img?`<img class="modal-hero-image" src="assets/${p.img}.webp" alt="${p.name} interface" data-zoom="${p.img}">`:'';const gallery=p.gallery.length>1?`<div class="modal-gallery">${p.gallery.map(n=>`<button data-zoom="${n}" type="button" aria-label="${T().modalZoom}"><img loading="lazy" src="assets/${n}.webp" alt="${p.name} gallery view"></button>`).join('')}</div>`:'';const website=p.site?`<a class="button button-ghost" target="_blank" rel="noopener noreferrer" href="${p.site}">Live website ↗</a>`:'';const caseStudy=p.case?`<a class="button button-ghost" target="_blank" rel="noopener noreferrer" href="${p.case}">${T().modalExplore} ↗</a>`:'';$('modalContent').innerHTML=`<div class="modal-body">${cover}<div class="modal-kicker">${lang==='ar'?p.categoryAr:p.categoryEn} · ${p.year}</div><h2 id="modalTitle">${p.name}</h2><p class="modal-description">${lang==='ar'?p.detailAr:p.detailEn}</p><div class="modal-grid"><div><h3>${T().modalFeatures}</h3><ul>${(lang==='ar'?p.featuresAr:p.featuresEn).map(f=>`<li>${f}</li>`).join('')}</ul></div><div><h3>TECH STACK</h3><div class="project-tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><p style="font-size:12px;color:#a0adc0;line-height:1.8;margin-top:22px">${T().modalDisclaimer}</p></div></div>${gallery}<div class="modal-actions">${website}${caseStudy}<a class="button button-primary" href="mailto:esmailmo522@gmail.com?subject=Demo%20request%20-%20${encodeURIComponent(p.name)}">${T().modalContact} ↗</a></div></div>`;document.querySelectorAll('[data-zoom]').forEach(el=>el.addEventListener('click',()=>zoom(el.dataset.zoom)));$('projectModal').classList.add('open');$('projectModal').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('modalClose').focus()}
+function openProject(id){const p=projects.find(p=>p.id===id);if(!p)return;selectedId=id;const cover=p.img?`<img class="modal-hero-image" src="${photo(p.img)}" alt="${p.name} interface" data-zoom="${p.img}">`:'';const gallery=p.gallery.length>1?`<div class="modal-gallery">${p.gallery.map(n=>`<button data-zoom="${n}" type="button" aria-label="${T().modalZoom}"><img loading="lazy" src="assets/${n}.webp" alt="${p.name} gallery view"></button>`).join('')}</div>`:'';const website=p.site?`<a class="button button-ghost" target="_blank" rel="noopener noreferrer" href="${p.site}">${T().visit}</a>`:'';const caseStudy=p.case?`<a class="button button-ghost" target="_blank" rel="noopener noreferrer" href="${p.case}">${T().modalExplore} ↗</a>`:'';$('modalContent').innerHTML=`<div class="modal-body">${cover}<div class="modal-kicker">${lang==='ar'?p.categoryAr:p.categoryEn} · ${p.year}</div><h2 id="modalTitle">${p.name}</h2><p class="modal-description">${lang==='ar'?p.detailAr:p.detailEn}</p><div class="modal-grid"><div><h3>${T().modalFeatures}</h3><ul>${(lang==='ar'?p.featuresAr:p.featuresEn).map(f=>`<li>${f}</li>`).join('')}</ul></div><div><h3>${lang==='ar'?'التقنيات':'TECH STACK'}</h3><div class="project-tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><p style="font-size:12px;color:#a0adc0;line-height:1.8;margin-top:22px">${T().modalDisclaimer}</p></div></div>${gallery}<div class="modal-actions">${website}${caseStudy}<a class="button button-primary" href="mailto:esmailmo522@gmail.com?subject=Demo%20request%20-%20${encodeURIComponent(p.name)}">${T().modalContact} ↗</a></div></div>`;document.querySelectorAll('[data-zoom]').forEach(el=>el.addEventListener('click',()=>zoom(el.dataset.zoom)));$('projectModal').classList.add('open');$('projectModal').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('modalClose').focus()}
 function closeProject(){selectedId=null;$('projectModal').classList.remove('open');$('projectModal').setAttribute('aria-hidden','true');document.body.style.overflow=''}
-function zoom(name){$('lightboxImage').src=`assets/${name}.webp`;$('lightbox').classList.add('open');$('lightbox').setAttribute('aria-hidden','false')}
+function zoom(name){$('lightboxImage').src=`${photo(name)}`;$('lightbox').classList.add('open');$('lightbox').setAttribute('aria-hidden','false')}
 function closeZoom(){$('lightbox').classList.remove('open');$('lightbox').setAttribute('aria-hidden','true');$('lightboxImage').removeAttribute('src')}
 let observer;function observe(){if(!('IntersectionObserver'in window))return;if(!observer)observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.reveal:not(.visible)').forEach(el=>observer.observe(el))}
 function init(){const savedLang=localStorage.getItem('portfolio-lang');const savedTheme=localStorage.getItem('portfolio-theme');lang=['en','ar'].includes(savedLang)?savedLang:'en';theme=['dark','light'].includes(savedTheme)?savedTheme:'dark';document.documentElement.dataset.theme=theme;$('themeGlyph').textContent=theme==='dark'?'☼':'☾';renderStatic();$('copyrightYear').textContent=new Date().getFullYear();$('langToggle').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('portfolio-lang',lang);renderStatic()});$('themeToggle').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;$('themeGlyph').textContent=theme==='dark'?'☼':'☾';localStorage.setItem('portfolio-theme',theme)});$('menuToggle').addEventListener('click',()=>{let opened=$('navLinks').classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(opened))});document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{$('navLinks').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false')}));$('modalClose').addEventListener('click',closeProject);$('projectModal').addEventListener('click',e=>{if(e.target===$('projectModal'))closeProject()});$('lightboxClose').addEventListener('click',closeZoom);$('lightbox').addEventListener('click',e=>{if(e.target===$('lightbox'))closeZoom()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('lightbox').classList.contains('open'))closeZoom();else if(selectedId)closeProject()}});if(!matchMedia('(pointer:coarse)').matches)document.addEventListener('pointermove',e=>{let glow=$('cursorGlow');glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';glow.style.opacity='1'});document.querySelectorAll('section').forEach(s=>{let h=s.querySelector('.section-heading');if(h){h.classList.add('reveal')}});observe()}
-document.addEventListener('DOMContentLoaded',init);
+const photo = name => 'assets/' + name + (name==='emg'?'.png':'.webp');
+Object.assign(i18n.en,{
+  heroFirst:'Ismail Saeed.',heroSecond:'Software engineer.',
+  heroEyebrow:'FULL-STACK / AI / AUTOMATION',
+  heroDescription:'I build SaaS platforms, AI assistants and websites. Explore a real estate assistant, a marketing studio or a restaurant menu right here.',
+  heroFocus:'',exploreWork:'Try live projects',buildTogether:'View platforms',sites:'Live work',navWork:'Platforms',
+  work:'Explore the',online:'live sites.',spot:'FEATURED WORK',preview:'Preview',visit:'Open site ↗',desktop:'Desktop',mobile:'Mobile',
+  intro:'Switch between desktop and mobile in the preview, or open a project in a new tab.',
+  all:'All',estate:'Real estate',landing:'Landing pages',apps:'Interactive demos',
+  prev:'Previous project',next:'Next project',dismiss:'Close preview',projectsHeading:'Platforms &',projectsAccent:'automation.'
+});
+Object.assign(i18n.ar,{
+  heroFirst:'إسماعيل سعيد.',heroSecond:'مهندس برمجيات.',
+  heroEyebrow:'تطوير الويب / الذكاء الاصطناعي / الأتمتة',
+  heroDescription:'أطوّر منصات أعمال ومساعدين بالذكاء الاصطناعي ومواقع تفاعلية. جرّب المساعد العقاري أو استوديو التسويق أو تصفّح قائمة مطعم من هنا.',
+  exploreWork:'جرّب المشاريع',buildTogether:'تصفّح المنصات',sites:'المواقع',navWork:'المنصات',
+  work:'جرّب',online:'المواقع.',spot:'مشاريع مختارة',preview:'معاينة',visit:'افتح الموقع ↗',desktop:'كمبيوتر',mobile:'موبايل',
+  intro:'بدّل بين عرض الكمبيوتر والموبايل داخل المعاينة، أو افتح المشروع في تبويب جديد.',
+  all:'الكل',estate:'العقارات',landing:'صفحات الهبوط',apps:'تطبيقات تجريبية',
+  prev:'المشروع السابق',next:'المشروع التالي',dismiss:'إغلاق المعاينة',projectsHeading:'المنصات',projectsAccent:'والأتمتة.'
+});
+const works=[
+  ['elite-real-estate','ATELIER','estate landing','Residential architecture','مشروع سكني'],
+  ['riwaq-ai-demo','رِواق · RIWAQ','estate apps','Property assistant · Arabic demo','مساعد عقاري تجريبي'],
+  ['nexora-ai-demo','NEXORA','apps','AI marketing studio · Arabic demo','استوديو تسويق تجريبي'],
+  ['aqar-one','FORME','estate landing','Real estate collection','مجموعة عقارية'],
+  ['autolux-motors','VANTAGE','landing','Automotive showroom','معرض سيارات'],
+  ['royal-bites-restaurant','NOIR','landing','Fine dining','مطعم وقائمة طعام'],
+  ['medcare-plus','VITALIS','landing','Specialist clinic','عيادة تخصصية'],
+  ['movex-logistics','NEXA','landing','Logistics & delivery','الشحن والتوصيل'],
+  ['elshazly-prime','EL SHAZLY','landing','Butchery & grill','جزارة ومشويات']
+].map(([id,name,groups,en,ar])=>({id,name,groups:groups.split(' '),en,ar,img:'assets/'+id+'.jpg',url:'https://som3aamm.github.io/'+id+'/'}));
+let highlight=0,category='all';
+function feature(step=0){
+  highlight=(highlight+step+works.length)%works.length;
+  const w=works[highlight];
+  $('featureImage').src=w.img;
+  $('featureImage').alt=w.name;
+  $('featureTitle').textContent=w.name;
+  $('featureType').textContent=w[lang];
+  $('position').textContent='0'+(highlight+1)+' / 0'+works.length;
+}
+function renderShowcase(){
+  feature();
+  for(const k of ['prev','next','dismiss']) $(k).ariaLabel=T()[k];
+  $('choices').innerHTML=['all','estate','landing','apps'].map(key=>{
+    const matches=works.filter(w=>key==='all'||w.groups.includes(key));
+    return `<button class="filter-btn ${category===key?'active':''}" aria-pressed="${category===key}" data-group="${key}">${T()[key]} · ${matches.length}</button>`;
+  }).join('');
+  $('webGrid').innerHTML=works.filter(w=>category==='all'||w.groups.includes(category)).map(w=>`
+    <article class="web-card">
+      <button class="shot" data-site="${w.id}" aria-label="${T().preview} ${w.name}"><img src="${w.img}" alt="" loading="lazy" width="1440" height="900"></button>
+      <div class="web-info"><h3>${w.name}</h3><p>${w[lang]}</p>
+        <div class="web-links"><button data-site="${w.id}">${T().preview}</button><a href="${w.url}" target="_blank" rel="noopener noreferrer">${T().visit}</a></div>
+      </div>
+    </article>`).join('');
+}
+$('choices').onclick=e=>{
+  const btn=e.target.closest('[data-group]');
+  if(!btn)return;
+  category=btn.dataset.group;
+  history.replaceState(null,'',category==='all'?'#sites':'#sites-'+category);
+  renderShowcase();
+  $('choices').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+};
+$('prev').onclick=()=>feature(-1);
+$('next').onclick=()=>feature(1);
+$('featured').onclick=()=>preview(works[highlight]);
+$('webGrid').onclick=e=>{
+  const btn=e.target.closest('[data-site]');
+  if(btn)preview(works.find(w=>w.id===btn.dataset.site));
+};
+let phoneMode=false;
+function fitPreview(){
+  if(!$('viewer').open)return;
+  const box=$('viewport'), frame=$('demo');
+  const width=phoneMode?390:Math.max(1280,box.clientWidth);
+  const scale=Math.min(1,box.clientWidth/width);
+  Object.assign(frame.style,{width:width+'px',height:Math.ceil(box.clientHeight/scale)+'px',transform:'scale('+scale+')'});
+  $('desktop').setAttribute('aria-pressed',String(!phoneMode));
+  $('phone').setAttribute('aria-pressed',String(phoneMode));
+}
+function preview(w){
+  phoneMode=window.innerWidth<760;
+  $('viewerName').textContent=w.name;
+  $('goLive').href=w.url;
+  $('demo').title=w.name;
+  $('viewer').showModal();
+  document.body.style.overflow='hidden';
+  fitPreview();
+  $('demo').src=w.url;
+}
+$('desktop').onclick=()=>{phoneMode=false;fitPreview()};
+$('phone').onclick=()=>{phoneMode=true;fitPreview()};
+$('dismiss').onclick=()=>$('viewer').close();
+$('viewer').onclose=()=>{$('demo').src='about:blank';document.body.style.overflow=''};
+new ResizeObserver(fitPreview).observe($('viewport'));
+
+function restoreCategory(){
+  const hash=location.hash;
+  if(!/^#sites(?:-(estate|landing|apps))?$/.test(hash))return;
+  category=hash.split('-')[1]||'all';
+  renderShowcase();
+  $('sites').scrollIntoView({behavior:'instant'});
+}
+window.addEventListener('hashchange',restoreCategory);
+window.addEventListener('load',restoreCategory);
+
+document.addEventListener("DOMContentLoaded",init);
